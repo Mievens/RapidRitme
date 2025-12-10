@@ -1,0 +1,459 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #05060a;
+    text-align: center;
+    color: #E6F9FF;
+    line-height: 1.5;
+}
+
+.text-scramble__content {
+    max-width: 25em;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    margin: 2rem auto 0;
+    padding-bottom: 1.1em;
+    position: relative;
+    text-align: center;
+}
+
+.text-scramble__text {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.text-scramble__text span {
+    word-break: break-word;
+}
+
+/* Pinned scene wrapper */
+.scene-wrapper {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Scene container */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #0b2d3f 0%, #082131 60%, #061a27 100%);
+}
+
+/* Lagen */
+.layer {
+    position: absolute;
+    pointer-events: none;
+}
+
+/* Horizon-achtergrond */
+.layer-bg {
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Rivierlaag, onderin beeld, iets breder dan viewport */
+.layer-river {
+    bottom: -325%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: cover;
+    z-index: 2;
+}
+
+/* Raft */
+.layer-raft {
+    width: min(26vw, 280px);
+    min-width: 180px;
+    height: auto;
+    left: 50%;
+    bottom: 32%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* Noise/ruis overlay */
+.layer-noise {
+    top: -15%;
+    left: -15%;
+    width: 130%;
+    height: 130%;
+    object-fit: cover;
+    mix-blend-mode: soft-light;
+    opacity: 0.1;
+    z-index: 4;
+}
+
+/* Overlay tekst scroll instructie */
+.overlay-text {
+    position: absolute;
+    top: 8vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(56.25rem, 86vw);
+    text-align: center;
+    z-index: 6;
+    color: #f5f5f5;
+}
+
+.overlay-text p {
+    font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+    opacity: 0.85;
+    max-width: 30em;
+    margin: 0 auto;
+    line-height: 1.4;
+}
+
+/* Final section met button */
+.final-section {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 7;
+    opacity: 0;
+    text-align: center;
+}
+
+.final-section--top {
+    top: 8vh;
+}
+
+.final-section--bottom {
+    bottom: 14vh;
+}
+
+.final-section p {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    color: #E6F9FF;
+}
+
+.btn {
+    background: #FF0000;
+    color: #E6F9FF;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 3.125rem;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.05em;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+    will-change: transform, opacity;
+}
+
+.btn:hover {
+    background: #ff1a1a;
+}
+
+.btn:active {
+    background: #c40000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.game-scene-wrapper {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    overflow: hidden;
+    background: #033B52;
+}
+
+.game-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.river {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-layer-river {
+    width: 100%;
+    height: 100vh;
+    object-fit: fill;
+    display: block;
+    flex-shrink: 0;
+}
+
+.game-layer-raft {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    max-width: 200px;
+    height: auto;
+}
+
+#canvas {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    width: 200px;
+    height: auto;
+}
+
+.h1,
+#state {
+    position: absolute;
+    z-index: 20;
+    color: white;
+    margin: 20px;
+}
+
+.h1 {
+    top: 0;
+    left: 0;
+}
+
+#state {
+    top: 60px;
+    left: 20px;
+}
+
+.instruction-text {
+    position: absolute;
+    top: 100px;
+    left: 20px;
+    right: 20px;
+    z-index: 20;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hud {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+}
+
+.chip {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: white;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Modal Styling */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(3, 59, 82, 0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #0a5578 0%, #033B52 100%);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 760px;
+    width: min(90vw, 760px);
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-content h2 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 20px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.modal-content p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-family: system-ui, -apple-system, sans-serif;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.start-button {
+    background: #FF0000;
+    color: #E6F9FF;
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: all 0.3s ease;
+}
+
+.start-button:hover {
+    background: rgba(125, 211, 252, 1);
+    color: #033B52;
+    transform: scale(1.05);
+}
+
+/* Storyboard overlay */
+.storyboard {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(3, 59, 82, 0.7);
+    z-index: 110;
+    flex-direction: column;
+    gap: 20px;
+    backdrop-filter: blur(4px);
+    background-image: url('../img/Storyboard6.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.storyboard.show {
+    display: flex;
+}
+
+.storyboard.hidden {
+    display: none;
+}
+
+.storyboard__content {
+    background: rgba(3, 59, 82, 0.85);
+    padding: 32px 40px;
+    border-radius: 18px;
+    max-width: 720px;
+    width: min(90vw, 720px);
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+.storyboard__content h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.storyboard__content p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+/* ---------- Camera card (rechtsboven) ---------- */
+.cam-card {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: clamp(180px, 22vw, 260px);
+    aspect-ratio: 4/3;
+    border-radius: 14px;
+}
+
+.cam-card video,
+.cam-card canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cam-card video {
+    z-index: 1;
+}
+
+.cam-card canvas {
+    z-index: 2;
+    pointer-events: none;
+}
+
+.cam-card .cam-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+.cam-card video {
+    z-index: 1;
+}
+
+.cam-card canvas {
+    z-index: 2;
+    pointer-events: none;
+}

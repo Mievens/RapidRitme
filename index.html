@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAPIDS // RITME </title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <header class="intro scene-wrapper">
+        <div class="scene">
+
+            <img src="img/bg_horizon.png" alt="Horizon achtergrond" class="layer layer-bg" />
+            <img src="img/Rivier__layer.png" alt="Rivier" class="layer layer-river" />
+            <img src="img/raft_idle.png" alt="Raft" class="layer layer-raft" />
+            <img src="img/noise_overlay.png" alt="Visuele ruis" class="layer layer-noise" />
+
+            <div class="overlay-text">
+                <h1>RAPIDS RITME</h1>
+                <p>Scroll omlaag om het spel te ontdekken</p>
+            </div>
+
+            <div class="final-section final-section--top">
+                <div class="text-scramble__content">
+                    <p id="scramble-text-original">In dit spel zie je direct hoe jouw peddelritme de rivier beïnvloedt.
+                        Goed ritme houdt de boot stabiel, onregelmatigheid maakt het wild.
+                    </p>
+
+                    <p class="text-scramble__text" aria-hidden="true">
+                        <span id="scramble-text-1"></span>
+                        <span id="scramble-text-2"></span>
+                        <span id="scramble-text-3"></span>
+                        <span id="scramble-text-4"></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="final-section final-section--bottom">
+                <p>Helemaal klaar? Klik hier om te starten.</p>
+                <button class="btn start__btn">Start spel</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Uitleg Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <p id="modal-text-1"></p>
+            <p id="modal-text-2"></p>
+            <button id="start-btn" class="start-button">Begrepen!</button>
+        </div>
+    </div>
+
+    <!-- Game Completion Modal -->
+    <div id="completion-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Gefeliciteerd!</h2>
+            <p>Het spel is gedaan, nu weet je de do's and don'ts van het raften.</p>
+            <p>Wil je het nog eens doen?</p>
+            <button id="restart-btn" class="start-button">Opnieuw</button>
+        </div>
+    </div>
+
+    <!-- Storyboard 6 Overlay -->
+    <div id="storyboard6" class="storyboard hidden">
+        <div class="storyboard__content">
+            <h2>Gefeliciteerd!</h2>
+            <p>Het spel is gedaan, nu weet je de do's and don'ts van het raften.</p>
+            <p>Wil je het nog eens doen?</p>
+            <button id="restart-storyboard-btn" class="start-button">Opnieuw</button>
+        </div>
+    </div>
+
+    <div class="intro game-scene-wrapper">
+        <h1 class="h1">Calm River</h1>
+        <h2 id="state"></h2>
+        <p id="instruction-text" class="instruction-text"></p>
+        <div class="cam-card" id="camCard">
+            <canvas id="canvas" class="fancy-shadow hidden display-running"></canvas>
+        </div>
+
+        <div class="hud">
+            <span class="chip">Peddel: <strong id="count">–</strong></span>
+            <span class="chip">Slagen: <strong id="result">0</strong></span>
+        </div>
+
+        <div class="game-scene">
+
+            <div class="river">
+                <img src="img/rustig_desktop.svg" alt="rivier" class="layer game-layer-river" />
+                <img src="img/rustig_dekstop2.svg" alt="rivier" class="layer game-layer-river" />
+                <img src="img/rustig_dekstop3.svg" alt="rivier" class="layer game-layer-river" />
+            </div>
+            <img src="img/raft_idle.png" alt="Raft" class="layer game-layer-raft" />
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/DrawSVGPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathHelper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrambleTextPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/EasePack.min.js"></script>
+
+    <script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
